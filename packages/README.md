@@ -9,4 +9,4 @@ Planned documents:
 - `names.md`: item names as URLs, references between items, and version pins
 - `template.md`: what the template repository provides
 
-A first draft of all of this is in the site repository at `docs/package-format.md`.
+A first draft of all of this is in [package-format.md](package-format.md), to be split into the documents above.
