@@ -1,0 +1,12 @@
+# Packages
+
+How a repository publishes System 85 items so that people, agents and system85.org can use them.
+
+Planned documents:
+
+- `layout.md`: package and item directories
+- `manifest.md`: the fields of `system85.yaml` for packages and each kind of item
+- `names.md`: item names as URLs, references between items, and version pins
+- `template.md`: what the template repository provides
+
+A first draft of all of this is in the site repository at `docs/package-format.md`.
