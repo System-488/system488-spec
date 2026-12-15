@@ -2,6 +2,8 @@
 
 How to design a part, assembly or build, alone or with an AI, and what to record so someone else can rebuild it.
 
+- [sources.md](sources.md): which model files a part needs (STL, OpenSCAD, STEP) and how to check them
+
 Planned documents:
 
 - `kinds.md`: part, assembly, build and bought part, and how to tell them apart

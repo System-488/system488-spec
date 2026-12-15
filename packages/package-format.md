@@ -100,10 +100,12 @@ parts/nezha-brick-cage/
   system85.yaml     # metadata (section 6)
   README.md         # page text, shown on system85.org and on GitHub
   DESIGN.md         # intent, constraints, prompts
-  src/              # source models: .scad, .FCStd, .f3d, .step, or a link in system85.yaml
-  stl/              # printable files, committed
+  src/              # source models: OpenSCAD recommended, STEP accepted
+  stl/              # printable files, committed (required)
   photos/           # printed and assembled, as evidence that it fits
 ```
+
+Which model files are required, and the checks they must pass, are in [design/sources.md](../design/sources.md).
 
 A build also has `code/` (the robot's program) and `assembly/` (every piece as an STL already in position, for the robot drawing and 3D view).
 
@@ -218,7 +220,7 @@ A contributor starts from a template repository. It holds:
 | measure-bought-part | Walks a person through measuring a component and models the stand-in. |
 | describe | Fills in `system85.yaml` and `README.md` from the model and `DESIGN.md`. |
 | render | Exports STL files from the source models and checks they are current. |
-| check | Validates every `system85.yaml` against the schema, checks references resolve, checks files exist, and checks pin holes sit on the grid. |
+| check | Validates every `system85.yaml` against the schema, checks references resolve, checks files exist, makes the STL checks in [design/sources.md](../design/sources.md), and checks pin holes sit on the grid. |
 | publish | Adds the `system85` topic, tags a release, and tells the person how listing works. |
 
 - **`.github/workflows/check.yml`**: runs `render` and `check` on each push and fails if the committed STLs differ from what the sources produce.
@@ -244,4 +246,3 @@ The current catalog in `League-Robotics/cad-cam-models` is the first package to 
 - Should the `README.md` body be published as written, after review, or is the page text always written by the site?
 - Hosts beyond GitHub: how are non-GitHub packages submitted, and which hosts does the indexer support at first?
 - Is `system85: 1` the right version scheme for the standard?
-- STEP files alongside STL for parts, or only for bought parts?
