@@ -1,6 +1,6 @@
 # System 488 package format
 
-How a repository publishes System 488 parts, assemblies, builds and bought-part models so that system85.org can list them and an AI agent can use them. Draft of 15 December 2026. Items marked **(decided)** are Eric's decisions; everything else is **proposed**. Background is in [site-architecture-2026-12.md](https://github.com/System-488/system488.org/blob/main/docs/site-architecture-2026-12.md) in the site repository.
+How a repository publishes System 488 parts, assemblies, builds and bought-part models so that system488.org can list them and an AI agent can use them. Draft of 15 December 2026. Items marked **(decided)** are Eric's decisions; everything else is **proposed**. Background is in [site-architecture-2026-12.md](https://github.com/System-488/system488.org/blob/main/docs/site-architecture-2026-12.md) in the site repository.
 
 ## Summary
 
@@ -98,7 +98,7 @@ The `system488: 1` line is required, and is how the indexer knows the file is me
 ```
 parts/nezha-brick-cage/
   system488.yaml     # metadata (section 6)
-  README.md         # page text, shown on system85.org and on GitHub
+  README.md         # page text, shown on system488.org and on GitHub
   DESIGN.md         # intent, constraints, prompts
   src/              # source models: OpenSCAD recommended, STEP accepted
   stl/              # printable files, committed (required)

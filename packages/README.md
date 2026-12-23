@@ -1,6 +1,6 @@
 # Packages
 
-How a repository publishes System 488 items so that people, agents and system85.org can use them.
+How a repository publishes System 488 items so that people, agents and system488.org can use them.
 
 Planned documents:
 

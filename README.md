@@ -2,7 +2,7 @@
 
 The rules that let System 488 parts, builds and tools work together: the physical standard, how designs are made and packaged, how AI agents take part, and how the community finds, reviews and shares work.
 
-The site at [system85.org](https://system85.org) presents this specification. This repository is the source.
+The site at [system488.org](https://system488.org) presents this specification. This repository is the source.
 
 | Section | Covers |
 |---|---|
