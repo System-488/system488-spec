@@ -1,6 +1,6 @@
 # Instructions for agents
 
-This repository is the System 85 specification. Read [README.md](README.md) for the sections.
+This repository is the System 488 specification. Read [README.md](README.md) for the sections.
 
 When you edit it:
 

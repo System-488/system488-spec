@@ -1,6 +1,6 @@
-# System 85 specification
+# System 488 specification
 
-The rules that let System 85 parts, builds and tools work together: the physical standard, how designs are made and packaged, how AI agents take part, and how the community finds, reviews and shares work.
+The rules that let System 488 parts, builds and tools work together: the physical standard, how designs are made and packaged, how AI agents take part, and how the community finds, reviews and shares work.
 
 The site at [system85.org](https://system85.org) presents this specification. This repository is the source.
 
@@ -8,10 +8,11 @@ The site at [system85.org](https://system85.org) presents this specification. Th
 |---|---|
 | [physical/](physical/) | The grid, holes, pins, axles, tolerances, and how to print and measure |
 | [design/](design/) | How to design a part, assembly or build, and how to record the intent and prompts |
-| [packages/](packages/) | How a repository publishes items: layout, `system85.yaml`, names and references |
-| [agents/](agents/) | How language models find System 85, what they read, the skills they use, and how prompts are recorded |
+| [packages/](packages/) | How a repository publishes items: layout, `system488.yaml`, names and references |
+| [agents/](agents/) | How language models find System 488, what they read, the skills they use, and how prompts are recorded |
 | [coordination/](coordination/) | Discovery, indexing, review, versioning of the standard, and who decides |
 | [schemas/](schemas/) | Machine-readable schemas for the files the specification defines |
+| [docs/](docs/) | Background: why the specification makes the choices it does, and the tests behind them |
 
 Terms used throughout are defined in [glossary.md](glossary.md).
 

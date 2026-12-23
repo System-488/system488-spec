@@ -1,6 +1,6 @@
 # Physical standard
 
-What makes a printed part System 85: it connects to every other System 85 part.
+What makes a printed part System 488: it connects to every other System 488 part.
 
 Planned documents:
 

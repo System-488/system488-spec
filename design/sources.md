@@ -1,6 +1,6 @@
 # Model files and sources
 
-Which files describe the shape of a part, and how to check them. Where the files go in an item directory is in the [package format](../packages/package-format.md).
+Which files describe the shape of a part, and how to check them. Where the files go in an item directory is in the [package format](../packages/package-format.md). The reasons for these rules are in [docs/](../docs/).
 
 ## Summary
 

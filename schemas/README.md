@@ -4,4 +4,4 @@ Machine-readable definitions of the files this specification describes, for vali
 
 Planned:
 
-- `system85.schema.json`: the package and item manifest
+- `system488.schema.json`: the package and item manifest
