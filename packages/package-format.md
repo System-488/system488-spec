@@ -103,6 +103,7 @@ The `system488: 1` line is required, and is how the indexer knows the file is me
 ```
 parts/nezha-brick-cage/
   system488.yaml     # metadata (section 6)
+  view.yaml         # what the 3D view shows (view-format.md)
   README.md         # page text, shown on system488.org and on GitHub
   DESIGN.md         # intent, constraints, prompts
   src/              # source models: OpenSCAD recommended, STEP accepted
@@ -112,7 +113,9 @@ parts/nezha-brick-cage/
 
 Which model files are required, and the checks they must pass, are in [design/sources.md](../design/sources.md).
 
-A build also has `code/` (the robot's program) and `assembly/` (every piece as an STL already in position, for the robot drawing and 3D view).
+An assembly or a build also has `assembly/`: every piece as an STL already in position, for the drawing and the 3D view. A build also has `code/`, the robot's program.
+
+**`view.yaml`** lists the pieces the drawings and the 3D view show. Its fields are in [view-format.md](view-format.md) **(proposed)**. An item without one may have `pieces` and `view` in `system488.yaml` instead, as below.
 
 **`README.md`** is the page. Use the same section headings as the site's part pages where they apply: *How it works*, *Printing*, *Putting it together*. Markdown, no front matter. HTML is shown as text, not used. Links and pictures are written the ordinary way, `[text](address)`, and pictures are files in the package. A link to another item's folder becomes a link to its page. It follows the site's writing rules, including generic names for generic hardware (friction pin, axle, pin hole, grid unit).
 
@@ -172,7 +175,7 @@ prints:
   - { title: All four pieces, set: One bed, stl: [stl/cage_bed.stl], note: 122 × 114 mm }
 ```
 
-`pieces` are what the 3D view and the drawings show, in position. `prints` are the files a person downloads and puts on the printer, which are often laid flat or combined on one bed. Every piece has an STL in its place. A piece you buy also names its bought item, or says `hardware: true` if it is generic. If a bought item's model is under a licence other than CC0, the site leaves that piece out of its drawings. A part with no `pieces` is drawn from its prints, side by side. A print can name the `item` it belongs to, if that is another item.
+`pieces` are what the 3D view and the drawings show, in position. In `view.yaml` they can also have groups, be see-through and move apart, so new items should put them there. `prints` are the files a person downloads and puts on the printer, which are often laid flat or combined on one bed. Every piece has an STL in its place. A piece you buy also names its bought item, or says `hardware: true` if it is generic. If a bought item's model is under a licence other than CC0, the site leaves that piece out of its drawings. A part with no `pieces` is drawn from its prints, side by side. A print can name the `item` it belongs to, if that is another item.
 
 `model` records how the STL was made, so the package's own checks (and an agent) can remake it. The site does not use it.
 
@@ -278,10 +281,10 @@ A contributor starts from a template repository. It holds:
 ### 8.1 The check tool
 
 ```bash
-uv run https://system488.org/tools/check.py
+uvx --from git+https://github.com/System-488/s488util s488 check
 ```
 
-Run in a package, it says item by item whether the site can import it, what its page would show, and what to fix. It checks the fields, that files exist and are inside the package, that STL files can be read and are closed, and that links and references inside the package lead somewhere. It does not check references to other packages, or that the STL files match their sources. The site's importer uses the same file, so the two can't disagree.
+Run in a package, it says item by item whether the site can import it, what its page would show, and what to fix. It checks the fields, that files exist and are inside the package, that STL files can be read and are closed, and that links and references inside the package lead somewhere. It does not check references to other packages, or that the STL files match their sources. The site's importer uses the same code, so the two can't disagree. The same tools make web pages with 3D views from a package. `uv run https://system488.org/tools/check.py` runs the same check.
 
 ## 9. Open questions
 

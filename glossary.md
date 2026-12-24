@@ -10,6 +10,10 @@
 | Kit | The hardware a student starts from, such as a micro:bit robot kit. |
 | Package | A repository with a `system488.yaml` at its root. |
 | Item | A directory in a package with its own `system488.yaml`. |
+| View file | An item's `view.yaml`: the pieces its 3D view shows, and how. |
+| Piece | One shape in an item's 3D view: a print, or something bought. |
+| Ghost | A piece shown see-through, so that what is behind it can be seen. |
+| Exploded view | A view with the pieces moved apart, to show how they go together. |
 | STL | A file holding a shape's surface as flat triangles; what a slicer reads. |
 | STEP | A file holding a finished shape as exact faces and edges, which most CAD programs can open. |
 | OpenSCAD | A free program that builds shapes from text source code. |

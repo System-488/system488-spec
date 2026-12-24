@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/System-488/system488-spec/blob/main/schemas/view.schema.json",
+  "title": "System 488 3D view (view.yaml or view.json)",
+  "description": "What an item's 3D view shows. The rules are in packages/view-format.md.",
+  "type": "object",
+  "required": ["system488", "pieces"],
+  "additionalProperties": false,
+  "properties": {
+    "system488": { "const": 1 },
+    "from": {
+      "description": "The way from the model to the eye. Not straight up or down.",
+      "$ref": "#/$defs/direction",
+      "not": { "prefixItems": [{ "const": 0 }, { "const": 0 }] }
+    },
+    "axes": {
+      "description": "What the axes are on this item, in words.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": { "x": { "type": "string" }, "y": { "type": "string" }, "z": { "type": "string" } }
+    },
+    "pieces": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/piece" } }
+  },
+  "$defs": {
+    "direction": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3,
+      "contains": { "not": { "const": 0 } }
+    },
+    "piece": {
+      "type": "object",
+      "required": ["id", "label", "stl"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+        "label": { "type": "string", "minLength": 1 },
+        "stl": { "description": "The piece's shape, in its place, from this folder.", "type": "string", "pattern": "\\.[sS][tT][lL]$" },
+        "colour": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "note": { "type": "string" },
+        "group": { "description": "The heading it is listed under.", "type": "string" },
+        "show": { "enum": ["solid", "ghost", "hidden"] },
+        "explode": { "description": "Which way it moves when the view is pulled apart.", "$ref": "#/$defs/direction" },
+        "item": { "description": "The item it is, if it has its own page.", "type": "string" },
+        "bought": { "description": "The bought item it is.", "type": "string" },
+        "hardware": { "type": "boolean" },
+        "step": { "type": "string" },
+        "licence": { "type": "string" },
+        "model": {
+          "description": "How to make the STL again.",
+          "type": "object",
+          "required": ["scad"],
+          "properties": { "scad": { "type": "string" }, "set": { "type": "object" } }
+        }
+      }
+    }
+  }
+}

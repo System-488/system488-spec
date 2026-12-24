@@ -2,6 +2,8 @@
 
 How a repository publishes System 488 items so that people, agents and system488.org can use them.
 
+- [view-format.md](view-format.md): what an item's 3D view shows
+
 Planned documents:
 
 - `layout.md`: package and item directories
