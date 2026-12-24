@@ -1,16 +1,18 @@
 # System 488 package format
 
-How a repository publishes System 488 parts, assemblies, builds and bought-part models so that system488.org can list them and an AI agent can use them. Draft of 15 December 2026. Items marked **(decided)** are Eric's decisions; everything else is **proposed**. Background is in [site-architecture-2026-12.md](https://github.com/System-488/system488.org/blob/main/docs/site-architecture-2026-12.md) in the site repository.
+How a repository publishes System 488 parts, assemblies, builds and bought-part models so that system488.org can list them and an AI agent can use them. Draft of 23 December 2026. Items marked **(decided)** are Eric's decisions; everything else is **proposed**. Background is in [site-architecture-2026-12.md](https://github.com/System-488/system488.org/blob/main/docs/site-architecture-2026-12.md) in the site repository.
 
 ## Summary
 
 - A **package** is a repository. It can hold many items **(decided)**.
-- An **item** is a directory with a `system488.yaml` file in it **(decided)**. The item's kind is part, assembly, build or bought part.
+- An **item** is a directory with a `system488.yaml` file in it **(decided)**. The item's kind is part, assembly, build, technique, kit or bought part.
+- Everything on the site about parts, builds and techniques comes from a package **(decided)**. The site holds the list of packages and the page layout.
 - An item's **name is the URL of its directory** **(decided)**. GitHub is one host among others: a GitHub shorthand is allowed but is not the definition.
 - Each item directory holds its metadata (`system488.yaml`), its page text (`README.md`), its design intent and prompts (`DESIGN.md`), its source models, its STL files and its photos.
 - The metadata matches the site's content schema, so the site imports it with a check, not a translation.
 - The site never runs code from a package. It reads YAML, Markdown, STL files and images.
-- A template repository gives contributors the layout, the shared geometry library, a copy of the standard, agent instructions and skills.
+- A check tool tells a contributor whether the site can import their package, and what it would take from it **(decided)**.
+- A template repository will give contributors the layout, the shared geometry library, a copy of the standard, agent instructions and skills. It comes after the existing packages have been worked through and consolidated **(decided)**.
 
 ## 1. Terms
 
@@ -22,7 +24,8 @@ How a repository publishes System 488 parts, assemblies, builds and bought-part 
 | Assembly | Pieces you could also use on their own, combined. Its pieces need not be items themselves. |
 | Build | A whole robot: parts, bought components, code and the prompts used to design it. |
 | Bought part | A measured model of a component you buy (a motor, a board, a servo), for designing against. |
-| Kit | The hardware a student starts from (Nezha, Cutebot Pro, XRP). Kits are defined by the site, not by packages. |
+| Technique | How something is done and why, in words and pictures, such as a hole that prints without support. |
+| Kit | The hardware a student starts from (Nezha, Cutebot Pro, XRP). A kit's page can come from a package. The list of kits is the site's. |
 
 The part and assembly rule is the one the site already uses (see `kind` in the site's [`src/content.config.ts`](https://github.com/System-488/system488.org/blob/main/src/content.config.ts)).
 
@@ -36,7 +39,7 @@ https://codeberg.org/someone/robots/src/branch/main/builds/sumo-1
 https://example.org/system488/parts/wheel-hub/
 ```
 
-The last part of the path is the item's slug. Two items can share a slug if their URLs differ; the site keeps the URL as the identity and makes its own page slug unique.
+The last part of the path is the item's slug. Two items can share a slug if their URLs differ. The site's importer stops if two items it lists would have the same page, and one has to be renamed.
 
 **Fetching.** For any host, the indexer reads `<directory URL>/system488.yaml` and the other files the same way. For hosts whose directory URLs do not serve raw files (GitHub, GitLab, Codeberg), the indexer knows each host's raw-file rule. A host it does not know must serve the files at plain HTTPS paths under the directory URL.
 
@@ -46,9 +49,9 @@ The last part of the path is the item's slug. Two items can share a slug if thei
 |---|---|---|
 | Path in the same package | `parts/tt-motor-case` | Relative to the package root. |
 | Full URL | `https://example.org/system488/parts/wheel-hub/` | Any item anywhere. |
-| GitHub shorthand | `github:League-Robotics/cad-cam-models/parts/gripper` | Expands to the GitHub URL on the default branch. |
+| GitHub shorthand | `github:System-488/geared-gripper/parts/two-plate-gripper` | Expands to the GitHub URL on the default branch. |
 
-A reference can pin a version with `@` and a tag or commit: `github:League-Robotics/cad-cam-models/parts/gripper@v1.2`. Without a pin it follows the default branch. Builds should pin the parts they use from other packages, so a build does not change under its builders.
+A reference can pin a version with `@` and a tag or commit: `github:System-488/geared-gripper/parts/two-plate-gripper@v1.2`. Without a pin it follows the default branch. Builds should pin the parts they use from other packages, so a build does not change under its builders.
 
 ## 3. Package layout
 
@@ -67,10 +70,12 @@ my-robots/
     nezha-gripper/
   bought/
     nezha-breakout-v2/
+  techniques/
+    tapered-holes/
   .github/workflows/check.yml
 ```
 
-The `parts/`, `builds/` and `bought/` folders are a convention, not a rule. The indexer finds items by looking for `system488.yaml` files under the package root. An item directory cannot contain another item.
+The `parts/`, `builds/`, `techniques/`, `kits/` and `bought/` folders are a convention, not a rule. The indexer finds items by looking for `system488.yaml` files under the package root. An item directory cannot contain another item.
 
 A package that is a single item can put the item's files at the root. The root `system488.yaml` then carries both the package fields and the item fields.
 
@@ -109,7 +114,7 @@ Which model files are required, and the checks they must pass, are in [design/so
 
 A build also has `code/` (the robot's program) and `assembly/` (every piece as an STL already in position, for the robot drawing and 3D view).
 
-**`README.md`** is the page. Use the same section headings as the site's part pages where they apply: *How it works*, *Printing*, *Putting it together*. Plain text, no front matter. It follows the site's writing rules, including generic names for generic hardware (friction pin, axle, pin hole, grid unit).
+**`README.md`** is the page. Use the same section headings as the site's part pages where they apply: *How it works*, *Printing*, *Putting it together*. Markdown, no front matter. HTML is shown as text, not used. Links and pictures are written the ordinary way, `[text](address)`, and pictures are files in the package. A link to another item's folder becomes a link to its page. It follows the site's writing rules, including generic names for generic hardware (friction pin, axle, pin hole, grid unit).
 
 **`DESIGN.md`** is for the next designer, human or agent. It should let an agent regenerate the model if the files were lost:
 
@@ -125,7 +130,7 @@ A build also has `code/` (the robot's program) and `assembly/` (every piece as a
 
 ```yaml
 system488: 1
-kind: part                  # part | assembly | build | bought
+kind: part                  # part | assembly | build | technique | kit | bought
 title: Nezha brick cage
 summary: A cage around the Nezha breakout board, so it can be mounted any way up.
 status: draft               # draft | proven  (build may also be planned)
@@ -136,6 +141,7 @@ facts:
   - { label: Fits, value: ELECFREAKS Nezha Breakout Board V2, with its micro:bit }
   - { label: Size, value: 11 × 11 units, 6 high }
 tags: [cage, mount]         # optional, free text
+view: [-1.0, -1.4, 0.9]     # optional, for parts, assemblies and builds: the direction the drawing is seen from
 ```
 
 `status: proven` means it has been printed and shown to fit. Who may claim it is an open question (section 9).
@@ -159,12 +165,14 @@ pieces:
   - id: brick
     label: Nezha breakout board
     bought: bought/nezha-breakout-v2
+    stl: assembly/brick.stl
+  - { id: pins, label: Friction pins, hardware: true, stl: assembly/pins.stl }
 prints:
   - { title: J side, set: Cage, stl: [stl/side_j.stl], count: 1 }
   - { title: All four pieces, set: One bed, stl: [stl/cage_bed.stl], note: 122 × 114 mm }
 ```
 
-`pieces` are what the 3D view and the drawings show, in position. `prints` are the files a person downloads and puts on the printer, which are often laid flat or combined on one bed. A piece that is bought points at a bought item instead of an STL.
+`pieces` are what the 3D view and the drawings show, in position. `prints` are the files a person downloads and puts on the printer, which are often laid flat or combined on one bed. Every piece has an STL in its place. A piece you buy also names its bought item, or says `hardware: true` if it is generic. If a bought item's model is under a licence other than CC0, the site leaves that piece out of its drawings. A part with no `pieces` is drawn from its prints, side by side. A print can name the `item` it belongs to, if that is another item.
 
 `model` records how the STL was made, so the package's own checks (and an agent) can remake it. The site does not use it.
 
@@ -177,12 +185,40 @@ buy:
   - { item: 9 g micro servo, price: "$3" }
 print:
   - { item: "2 plates, 11 × 19 holes", ref: parts/plate-11x19, count: 2 }
-  - { item: Gripper, ref: "github:League-Robotics/cad-cam-models/parts/gripper@v1.2" }
+  - { item: Gripper, ref: "github:System-488/geared-gripper/parts/two-plate-gripper@v1.2" }
 code: code/                 # or a URL
-assembly: assembly/         # positioned STLs, one per piece
+pieces: []                  # as for parts, in position, usually in assembly/: the robot's drawing and 3D view
 competitions: []            # optional, site competition slugs
 techniques: []              # optional, site technique slugs
 cost: "$95"                 # optional, total of buy
+```
+
+### Techniques
+
+```yaml
+system488: 1
+kind: technique
+title: Pin holes that print without support
+summary: A pin hole has a step inside it. Printed flat on the bed, that step sags.
+picture: hole-section.svg   # optional; without it, the drawing of the first part is used
+parts: [parts/l-bracket]    # what it is used in; each of these pages links back
+builds: []
+kits: []                    # site kit slugs
+```
+
+`README.md` is the technique: what goes wrong, what to do instead and why, with its pictures beside it. A technique has no `status`.
+
+### Kits
+
+```yaml
+system488: 1
+kind: kit
+title: Cutebot Pro
+summary: A ready-made micro:bit robot with encoder motors.
+status: started             # started | planned
+start: builds/cutebot-pro-cute-cage   # the build to start with; its drawing is the kit's
+facts:
+  - { label: Controller, value: micro:bit }
 ```
 
 ### Bought parts
@@ -201,9 +237,11 @@ A bought part is a stand-in: accurate where things attach (holes, edges, connect
 
 ### What the site adds
 
-The site keeps some fields itself: page order, which items are featured, links between techniques and items, and the approved version of each item. A package does not set them.
+The site keeps some fields itself: page order, which items are featured, redirects from old addresses, and the approved version of each package. A package does not set them.
 
 ## 7. The template repository
+
+Not started. The order is: work through the existing packages, consolidate them, make the template from the result, then bring the packages in line with it **(decided)**.
 
 A contributor starts from a template repository. It holds:
 
@@ -229,14 +267,21 @@ A contributor starts from a template repository. It holds:
 
 ## 8. How the site uses a package
 
-1. **Discovery.** The site finds packages by the `system488` topic on GitHub, and by a list of submitted URLs for other hosts.
-2. **Reading.** The indexer fetches the root `system488.yaml`, then finds every item's `system488.yaml`. It reads YAML, Markdown, images and STL files. **It never runs code from a package**, including OpenSCAD files.
-3. **Checking.** Each item is validated against the same schema the template ships. Failures are reported to the reviewer, not published.
-4. **Review.** A person approves each new item, and each change to an approved item, before it appears. The site records the commit it approved and serves that version until the next approval.
-5. **Building pages.** The site maps the item's metadata to its content collections, uses `README.md` as the page body, and makes drawings and the 3D view from the STL files in `pieces`.
-6. **Linking.** Downloads link to the package's own files. The site holds only what it generates (drawings, meshes, previews).
+1. **The list.** `repos.yaml` in the site's repository lists the packages the site is built from, and `repos.lock.yaml` holds the approved commit of each one. Finding new packages by the `system488` topic on GitHub is a later step.
+2. **Fetching.** The site's build clones each package into a folder that git ignores, at its approved commit. An update moves to the newest commits.
+3. **Checking.** Each package is checked with the tool in section 8.1. If an item can't be imported, nothing is, and the last good site stays up.
+4. **Building pages.** The importer maps each item's metadata to the site's content, uses `README.md` as the page's text, copies its pictures, and makes drawings and the 3D view from the STL files in `pieces`. **It never runs code from a package**, including OpenSCAD files.
+5. **Layout.** `catalog.yaml` in the site's repository gives the order of the pages and what is featured. An item it doesn't name is listed last.
+6. **Linking.** Downloads link to the package's own files, at the approved commit. The site holds only what it generates and the pictures.
+7. **Review.** A person approves a package by adding it to the list, and approves each change by committing the new lock file.
 
-The current catalog in `League-Robotics/cad-cam-models` is the first package to convert. The site's [`scripts/draw-parts.py`](https://github.com/System-488/system488.org/blob/main/scripts/draw-parts.py) already reads a `model` block from that repository's website front matter; it will read `pieces` from `system488.yaml` instead.
+### 8.1 The check tool
+
+```bash
+uv run https://system488.org/tools/check.py
+```
+
+Run in a package, it says item by item whether the site can import it, what its page would show, and what to fix. It checks the fields, that files exist and are inside the package, that STL files can be read and are closed, and that links and references inside the package lead somewhere. It does not check references to other packages, or that the STL files match their sources. The site's importer uses the same file, so the two can't disagree.
 
 ## 9. Open questions
 
